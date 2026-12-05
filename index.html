@@ -5,101 +5,385 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>L'Univers de Tima Choco</title>
 <style>
-*{box-sizing:border-box} body{margin:0;font-family:system-ui,Arial;color:#fff;background:#0a0618;overflow-x:hidden}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Arial,sans-serif;color:#fff;background:#0a0618;overflow-x:hidden}
 .bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(600px 400px at 20% 10%,#5b2a86,transparent),radial-gradient(600px 400px at 80% 80%,#0e5a5a,transparent),#0a0618}
 .stars{position:fixed;inset:0;z-index:-1;opacity:.8;background-image:radial-gradient(2px 2px at 20px 30px,#fff,transparent),radial-gradient(2px 2px at 130px 90px,#ffd6e0,transparent),radial-gradient(1px 1px at 70px 160px,#fff,transparent);background-size:200px 200px;animation:tw 3s infinite alternate}
 @keyframes tw{from{opacity:.5}to{opacity:1}}
 .wrap{max-width:430px;margin:0 auto;padding:18px 16px 60px}
 @media(min-width:768px){.wrap{max-width:980px;display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}}
 .card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:22px;padding:20px;backdrop-filter:blur(8px);box-shadow:0 20px 40px rgba(0,0,0,.45)}
-h1{font-size:30px;line-height:1.1;margin:8px 0} h2{font-size:24px;margin:10px 0}
-p{line-height:1.6;color:#e8dcf2} .mut{color:#c9b8d6;font-size:14px}
-button{width:100%;border:0;border-radius:999px;padding:15px;background:linear-gradient(90deg,#ff4d6a,#9b6bff);color:#fff;font-size:17px;font-weight:700;cursor:pointer;box-shadow:0 10px 20px rgba(255,77,106,.35);margin-top:12px}
-button:active{transform:translateY(2px)} button.ghost{background:transparent;border:1px solid rgba(255,255,255,.4);box-shadow:none}
-.chap{display:none} .chap.on{display:block}
-.progress{height:10px;background:rgba(255,255,255,.15);border-radius:999px;overflow:hidden} .bar{height:100%;width:16%;background:linear-gradient(90deg,#ff4d6a,#9b6bff);transition:.5s}
-.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+h1{font-size:30px;line-height:1.1;margin:8px 0}
+h2{font-size:24px;margin:10px 0}
+p{line-height:1.6;color:#e8dcf2}
+.mut{color:#c9b8d6;font-size:14px}
+button{width:100%;border:0;border-radius:999px;padding:15px;background:linear-gradient(90deg,#ff4d6a,#9b6bff);color:#fff;font-size:17px;font-weight:700;cursor:pointer;box-shadow:0 10px 20px rgba(255,77,106,.35);margin-top:12px;transition:transform .15s ease,opacity .2s ease}
+button:hover{opacity:.96}
+button:active{transform:translateY(2px)}
+button.ghost{background:transparent;border:1px solid rgba(255,255,255,.4);box-shadow:none}
+.chap{display:none}
+.chap.on{display:block;animation:fadeIn .35s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.progress{height:10px;background:rgba(255,255,255,.15);border-radius:999px;overflow:hidden}
+.bar{height:100%;width:16.66%;background:linear-gradient(90deg,#ff4d6a,#9b6bff);transition:.5s}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px}
 .door3d{perspective:900px;height:320px;position:relative;margin:14px 0}
 .door{position:absolute;inset:0;border:6px solid #c9a0ff;border-radius:18px;background:#1a0b2e;overflow:hidden;transform-style:preserve-3d}
 .panel{position:absolute;top:0;width:50%;height:100%;background:linear-gradient(180deg,#3a1a5e,#1a0b2e);transition:transform 1.2s;display:flex;align-items:center;justify-content:center;font-size:40px}
-.left{left:0;transform-origin:left} .right{right:0;transform-origin:right}
-.open .left{transform:rotateY(-105deg)} .open .right{transform:rotateY(105deg)}
-.light{position:absolute;inset:0;background:radial-gradient(circle,#a855f7,transparent 70%);opacity:0;transition:1s} .open .light{opacity:1}
-.code{display:flex;gap:8px;align-items:center;justify-content:center} .code input{width:72px;height:58px;text-align:center;font-size:24px;border-radius:14px;border:2px solid #9b6bff;background:#140a24;color:#fff;box-shadow:0 6px 0 #6a2db8} .code input:last-child{width:110px}
-.heart{font-size:90px;text-align:center;animation:beat 1.4s infinite;filter:drop-shadow(0 0 25px #ff4d6a)} @keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.15)}}
-.bouquet{font-size:52px;text-align:center;letter-spacing:6px} .bouquet span{display:inline-block;animation:pop 1s both} @keyframes pop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
-.env{font-size:48px;text-align:center} .small{font-size:12px;color:#b9a8c9;text-align:center;margin-top:8px}
-.quiz input{width:100%;padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.3);color:#fff;font-size:17px}
-.msg{min-height:48px;margin-top:10px;color:#ffe3ec}
+.left{left:0;transform-origin:left}
+.right{right:0;transform-origin:right}
+.open .left{transform:rotateY(-105deg)}
+.open .right{transform:rotateY(105deg)}
+.light{position:absolute;inset:0;background:radial-gradient(circle,#a855f7,transparent 70%);opacity:0;transition:1s}
+.open .light{opacity:1}
+.code{display:flex;gap:8px;align-items:center;justify-content:center}
+.code input{width:72px;height:58px;text-align:center;font-size:24px;border-radius:14px;border:2px solid #9b6bff;background:#140a24;color:#fff;box-shadow:0 6px 0 #6a2db8}
+.code input:last-child{width:110px}
+.heart{font-size:90px;text-align:center;animation:beat 1.4s infinite;filter:drop-shadow(0 0 25px #ff4d6a)}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.15)}}
+.bouquet{font-size:52px;text-align:center;letter-spacing:6px}
+.bouquet span{display:inline-block;animation:pop 1s both}
+@keyframes pop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+.small{font-size:12px;color:#b9a8c9;text-align:center;margin-top:8px}
+.choice{width:100%;text-align:left;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#fff;padding:18px;border-radius:16px;font-size:19px;margin-top:10px;cursor:pointer}
+.choice:active{background:rgba(255,77,106,.35)}
+.msg{min-height:48px;margin-top:10px;color:#ffe3ec;white-space:pre-line;line-height:1.55}
 </style>
 </head>
-<body><div class="bg"></div><div class="stars"></div>
+<body>
+<div id="enterOverlay" style="position:fixed;inset:0;z-index:999;background:radial-gradient(circle,#2a0f3d,#0a0618);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;cursor:pointer">
+  <div style="font-size:64px">🌌</div>
+  <h1 style="font-size:30px">L'Univers de Tima Choco</h1>
+  <p>Un petit monde a été créé pour toi...</p>
+  <button id="enterBtn" type="button" style="max-width:320px">✨ Entrer dans l'univers — avec la musique ✨</button>
+  <p style="font-size:13px;color:#c9b8d6">Touche pour entrer, la chanson commencera toute seule.</p>
+</div>
+
+<div class="bg"></div>
+<div class="stars"></div>
+
 <div class="wrap">
-<div>
-<div class="top"><span>✨ Chapitre <b id="chapNum">1</b> / 6</span><button id="musicBtn" style="width:auto;padding:8px 14px;font-size:14px">🎵 Musique : OFF</button></div>
-<div class="progress"><div class="bar" id="bar"></div></div>
-<div class="card" style="margin-top:14px"><h1>L'Univers de<br>Tima Choco 🌌❤️</h1><p><i>« Dans l'immensité de l'univers, certaines rencontres méritent leur propre galaxie. »</i></p></div>
+  <div>
+    <div class="top">
+      <span>✨ Chapitre <b id="chapNum">1</b> / 6</span>
+      <button id="musicBtn" type="button" style="width:auto;padding:8px 14px;font-size:14px;margin-top:0">🎵 Musique : OFF</button>
+    </div>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <div class="card" style="margin-top:14px">
+      <h1>L'Univers de<br>Tima Choco 🌌❤️</h1>
+      <p><i>« Dans l'immensité de l'univers, certaines rencontres méritent leur propre galaxie. »</i></p>
+    </div>
+  </div>
+
+  <div>
+    <!-- CH1 -->
+    <section class="chap on" id="c1">
+      <div class="card">
+        <div style="font-size:64px;text-align:center">🦋</div>
+        <h2>La Pluie des Étoiles</h2>
+        <p>Coucou Tima Choco ! ❤️<br><br>Bienvenue dans ton petit univers. J'ai préparé quelque chose pour toi. Un endroit où les étoiles cachent des secrets, où les fleurs ont leurs histoires et où chaque petit détail a été pensé avec une attention particulière.<br><br>Mais avant de commencer, une petite porte attend que tu découvres son secret...</p>
+        <button type="button" onclick="go(2)">Suivre les étoiles ✨</button>
+      </div>
+    </section>
+
+    <!-- CH2 -->
+    <section class="chap" id="c2">
+      <div class="card">
+        <h2>La Porte des Étoiles</h2>
+        <p>Seule une date peut ouvrir cet univers. Aucun indice, juste ton cœur.</p>
+        <div class="door3d">
+          <div class="door" id="door">
+            <div class="light"></div>
+            <div class="panel left">🚪</div>
+            <div class="panel right">✨</div>
+          </div>
+        </div>
+        <div class="code">
+          <input id="jj" inputmode="numeric" maxlength="2" placeholder="JJ">
+          <b>/</b>
+          <input id="mm" inputmode="numeric" maxlength="2" placeholder="MM">
+          <b>/</b>
+          <input id="aaaa" inputmode="numeric" maxlength="4" placeholder="AAAA">
+        </div>
+        <div class="msg" id="doorMsg">Les étoiles attendent la date complète...</div>
+        <button type="button" onclick="tryDoor()">Ouvrir la porte 🔑</button>
+        <button type="button" class="ghost" onclick="clearDoor()">Effacer</button>
+        <button type="button" class="ghost" onclick="go(1)">Revenir sur mes pas</button>
+        <p class="small" id="tryCount">Tentative 1... les étoiles te regardent</p>
+      </div>
+    </section>
+
+    <!-- CH3 -->
+    <section class="chap" id="c3">
+      <div class="card">
+        <h2>La Galaxie des Mangas</h2>
+        <p id="qTitle">Énigme 1 / 4</p>
+        <p id="qText"></p>
+        <div id="hints"></div>
+        <button type="button" class="ghost" onclick="showHint()">💡 Révéler un indice</button>
+        <div id="choices"></div>
+        <div class="msg" id="quizMsg"></div>
+        <p class="small">Touche une réponse, pas besoin d'écrire. C'est plus rapide et plus fun.</p>
+        <button type="button" class="ghost" onclick="skipQ()">Passer cette étoile →</button>
+        <p>Cartes : <b id="cardsCount">0 / 4</b></p>
+        <div id="cards"></div>
+        <button type="button" onclick="go(4)">Une autre merveille →</button>
+        <button type="button" class="ghost" onclick="go(2)">Revenir sur mes pas</button>
+      </div>
+    </section>
+
+    <!-- CH4 -->
+    <section class="chap" id="c4">
+      <div class="card">
+        <h2>Le Cœur de l'Univers</h2>
+        <div class="heart" id="heart">❤️</div>
+        <p>Dans cet immense univers, il existe des choses qui ne se mesurent pas en kilomètres, ni en étoiles... Certaines se reconnaissent simplement à la place qu'elles occupent dans nos pensées.</p>
+        <p>Cartes débloquées : <b id="heartCards">0 / 4</b> — plus tu en as, plus il brille.</p>
+        <button type="button" onclick="go(5)">Suivre les étoiles ✨</button>
+        <button type="button" class="ghost" onclick="go(3)">Revenir sur mes pas</button>
+      </div>
+    </section>
+
+    <!-- CH5 -->
+    <section class="chap" id="c5">
+      <div class="card">
+        <h2>La Constellation</h2>
+        <div style="background:linear-gradient(135deg,#1a0b2e,#3a1a5e);border:2px solid #c9a0ff;border-radius:20px;padding:16px;text-align:center">
+          <div style="font-size:52px">⭐&nbsp;&nbsp;✨&nbsp;&nbsp;🌟</div>
+          <p style="font-size:20px"><b>⭐ Vendredi — Tima</b></p>
+          <p style="font-size:20px"><b>🌟 Samedi — Moi</b></p>
+          <p style="font-size:15px;color:#e8dcf2">Deux étoiles, deux jours différents...<br>et une ligne lumineuse qui les relie.</p>
+          <div style="font-size:28px">⭐ ————— ✨ ————— 🌟</div>
+          <p>Une étoile un vendredi, l'autre un samedi. Deux jours différents, deux petites histoires... et une jolie rencontre au milieu de cet immense univers.</p>
+          <p class="small">Juste nos jours d'étoiles, notre petit secret.</p>
+        </div>
+
+        <h3>🐾 Choisis ton animal préféré</h3>
+        <p>Si tu étais un animal dans cet univers, tu serais lequel ? Touche ton préféré, il va devenir ton compagnon.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <button type="button" class="choice" onclick="chooseAnimal('🐱 Chat','doux, curieux, et un peu taquin — comme toi quand tu souris.')">🐱<br>Chat</button>
+          <button type="button" class="choice" onclick="chooseAnimal('🐰 Lapin','tendre, timide au début, mais qui fait fondre tout le monde quand il se sent en confiance.')">🐰<br>Lapin</button>
+          <button type="button" class="choice" onclick="chooseAnimal('🦋 Papillon','léger, libre, qui met de la couleur partout où il passe.')">🦋<br>Papillon</button>
+          <button type="button" class="choice" onclick="chooseAnimal('🦊 Renard','malin, joueur, avec un petit côté mystérieux qu\'on a envie de découvrir.')">🦊<br>Renard</button>
+        </div>
+        <div class="msg" id="animalMsg" style="background:rgba(255,255,255,.1);border-radius:14px;padding:12px"></div>
+        <p class="small" id="animalFollow">Ton compagnon t'accompagnera jusqu'à la fin de l'univers. 🐾</p>
+
+        <h3>💌 3 petites enveloppes pour toi</h3>
+        <p>Ouvre-les dans l'ordre. Chacune, c'est un vrai moment à nous.</p>
+        <div style="display:grid;gap:12px">
+          <div style="background:linear-gradient(135deg,#ff4d6a,#9b6bff);border-radius:18px;padding:16px">
+            <div style="font-size:40px;text-align:center">💌</div>
+            <b>Enveloppe 1 — Mission accomplie</b><br>
+            <span class="small">Le jour où je t'ai fait sourire</span>
+            <button type="button" onclick="openLetter(1)" style="background:#fff;color:#ff4d6a">Ouvrir l'enveloppe 1</button>
+          </div>
+          <div style="background:linear-gradient(135deg,#9b6bff,#2dd4bf);border-radius:18px;padding:16px">
+            <div style="font-size:40px;text-align:center">💌</div>
+            <b>Enveloppe 2 — Calme-toi, mon Otachou</b><br>
+            <span class="small">Le jour du devoir, quand tu doutais de toi</span>
+            <button type="button" onclick="openLetter(2)" style="background:#fff;color:#7c3aed">Ouvrir l'enveloppe 2</button>
+          </div>
+          <div style="background:linear-gradient(135deg,#2dd4bf,#ff4d6a);border-radius:18px;padding:16px">
+            <div style="font-size:40px;text-align:center">💌</div>
+            <b>Enveloppe 3 — Que les étoiles veillent sur toi</b><br>
+            <span class="small">28 novembre, le soir de ton anniversaire</span>
+            <button type="button" onclick="openLetter(3)" style="background:#fff;color:#0e8a7a">Ouvrir l'enveloppe 3</button>
+          </div>
+        </div>
+
+        <div class="msg" id="letterMsg"></div>
+        <button type="button" onclick="go(6)">Découvrir le dernier secret ✨</button>
+        <button type="button" class="ghost" onclick="go(4)">Revenir sur mes pas</button>
+      </div>
+    </section>
+
+    <!-- CH6 -->
+    <section class="chap" id="c6">
+      <div class="card">
+        <h2>Le Dernier Battement</h2>
+        <div class="bouquet"><span>🌹</span><span>🌷</span><span>🌸</span><span>🌺</span><span>🌹</span></div>
+        <div class="heart">❤️</div>
+        <p class="small" id="farewellAnimal"></p>
+        <div style="background:linear-gradient(135deg,#ff4d6a,#9b6bff);border-radius:20px;padding:18px;text-align:center">
+          <p style="font-size:28px;margin:0">🎤 Mon message pour toi</p>
+          <p>J'ai enregistré quelque chose avec ma voix, juste pour toi. Mets tes écouteurs et appuie.</p>
+          <button type="button" onclick="playVoice()" style="background:#fff;color:#ff4d6a">▶️ Écouter mon message vocal</button>
+          <div class="msg" id="voiceMsg" style="min-height:20px"></div>
+          <audio id="voiceAudio" src="voix.mp3" preload="none"></audio>
+        </div>
+        <p><b>Dernière carte secrète :</b><br><br>Merci d'être toi. Merci pour chaque sourire, chaque discussion, chaque petit moment qui rend les journées plus douces. Ce petit univers, c'est juste une façon de te dire que tu comptes beaucoup pour moi.</p>
+        <p><b>Merci d'avoir traversé mon petit univers. J'espère qu'il aura réussi à illuminer un peu le tien. ❤️</b></p>
+        <button type="button" onclick="go(1)">Recommencer l'aventure ↺</button>
+      </div>
+    </section>
+  </div>
 </div>
-<div>
-<!-- CH1 -->
-<section class="chap on" id="c1"><div class="card"><div style="font-size:64px;text-align:center">🦋</div><h2>La Pluie des Étoiles</h2><p>Coucou Tima Choco ! ❤️<br><br>Bienvenue dans ton petit univers. J'ai préparé quelque chose pour toi. Un endroit où les étoiles cachent des secrets, où les fleurs ont leurs histoires et où chaque petit détail a été pensé avec une attention particulière.<br><br>Mais avant de commencer, une petite porte attend que tu découvres son secret...</p><button onclick="go(2)">Suivre les étoiles ✨</button></div></section>
-<!-- CH2 -->
-<section class="chap" id="c2"><div class="card"><h2>La Porte des Étoiles</h2><p>Seule une date peut ouvrir cet univers. Aucun indice, juste ton cœur.</p>
-<div class="door3d"><div class="door" id="door"><div class="light"></div><div class="panel left">🚪</div><div class="panel right">✨</div></div></div>
-<div class="code"><input id="jj" inputmode="numeric" maxlength="2" placeholder="JJ"><b>/</b><input id="mm" inputmode="numeric" maxlength="2" placeholder="MM"><b>/</b><input id="aaaa" inputmode="numeric" maxlength="4" placeholder="AAAA"></div>
-<div class="msg" id="doorMsg">Les étoiles attendent la date complète...</div>
-<button onclick="tryDoor()">Ouvrir la porte 🔑</button><button class="ghost" onclick="clearDoor()">Effacer</button><button class="ghost" onclick="go(1)">Revenir sur mes pas</button>
-<p class="small" id="tryCount">Tentative 1... les étoiles te regardent</p></div></section>
-<!-- CH3 -->
-<section class="chap" id="c3"><div class="card"><h2>La Galaxie des Mangas</h2><p id="qTitle">Énigme 1 / 4</p><p id="qText"></p><div id="hints"></div><button class="ghost" onclick="showHint()">💡 Révéler un indice</button><input id="ans" placeholder="Ton réponse..."><div class="msg" id="quizMsg"></div><button onclick="checkAns()">Valider mon étoile ⭐</button><button class="ghost" onclick="skipQ()">Passer cette étoile →</button><p>Cartes : <b id="cardsCount">0 / 4</b></p><div id="cards"></div><button onclick="go(4)">Une autre merveille →</button><button class="ghost" onclick="go(2)">Revenir sur mes pas</button></div></section>
-<!-- CH4 -->
-<section class="chap" id="c4"><div class="card"><h2>Le Cœur de l'Univers</h2><div class="heart" id="heart">❤️</div><p>Dans cet immense univers, il existe des choses qui ne se mesurent pas en kilomètres, ni en étoiles... Certaines se reconnaissent simplement à la place qu'elles occupent dans nos pensées.</p><p>Cartes débloquées : <b id="heartCards">0 / 4</b> — plus tu en as, plus il brille.</p><button onclick="go(5)">Suivre les étoiles ✨</button><button class="ghost" onclick="go(3)">Revenir sur mes pas</button></div></section>
-<!-- CH5 -->
-<section class="chap" id="c5"><div class="card"><h2>La Constellation</h2><p style="text-align:center;font-size:40px">⭐ ————— ✨ ————— 🌟</p><p>Une est née un vendredi, l'autre un samedi. Deux jours différents, deux petites histoires... et une jolie rencontre au milieu de cet immense univers.</p><h3>3 enveloppes mystérieuses</h3><div class="env">✉️ ✉️ ✉️</div><button onclick="openLetter(1)">Ouvrir la lettre 1 — S'ouvrira le 1er janvier</button><button onclick="openLetter(2)">Ouvrir la lettre 2 — S'ouvrira le 14 février</button><button onclick="openLetter(3)">Ouvrir la lettre 3 — S'ouvrira le 1er mars</button><div class="msg" id="letterMsg"></div><button onclick="go(6)">Découvrir le dernier secret ✨</button><button class="ghost" onclick="go(4)">Revenir sur mes pas</button></div></section>
-<!-- CH6 -->
-<section class="chap" id="c6"><div class="card"><h2>Le Dernier Battement</h2><div class="bouquet"><span>🌹</span><span>🌷</span><span>🌸</span><span>🌺</span><span>🌹</span></div><div class="heart">❤️</div><p><b>Dernière carte secrète :</b><br><br>Merci d'être toi. Merci pour chaque sourire, chaque discussion, chaque petit moment qui rend les journées plus douces. Ce petit univers, c'est juste une façon de te dire que tu comptes beaucoup.<br><br><i>[À remplacer par ton vrai message, Chip]</i></p><p><b>Merci d'avoir traversé mon petit univers. J'espère qu'il aura réussi à illuminer un peu le tien. ❤️</b></p><button onclick="go(1)">Recommencer l'aventure ↺</button></div></section>
-<p class="small">Pour mettre ta musique : renomme ton fichier en <b>musique.mp3</b> et mets-le à côté de ce fichier HTML, dans le même dossier.</p>
-</div>
-</div>
-<audio id="audio" src="musique.mp3" loop preload="none"></audio>
+
+<audio id="audio" src="musique.mp3" loop preload="auto" playsinline></audio>
+
 <script>
-let cur=1, tries=1, cards=0, qi=0, hintIdx=0;
-const Q=[
- {q:"Un ninja blond qui rêve de devenir Hokage, avec un renard en lui. C'est qui ?",h:["Il porte un bandeau","Il adore les ramens","Il s'appelle Naruto"],a:["naruto"]},
- {q:"Un pirate au chapeau de paille qui cherche le plus grand trésor.",h:["Son équipage est fou","Il s'étire comme du caoutchouc","Luffy"],a:["one piece","luffy","onepiece"]},
- {q:"Un garçon au sabre qui protège sa sœur devenue démon.",h:["Il sent les odeurs","Sa sœur s'appelle Nezuko","Demon Slayer"],a:["demon slayer","kimetsu","tanjiro"]},
- {q:"Un lycéen qui avale un doigt maudit et devient sorcier.",h:["Il partage son corps avec Sukuna","Il s'appelle Yuji","Jujutsu Kaisen"],a:["jujutsu kaisen","jujutsu","yuji"]}
-];
-function go(n){cur=n;document.querySelectorAll('.chap').forEach(e=>e.classList.remove('on'));document.getElementById('c'+n).classList.add('on');document.getElementById('chapNum').textContent=n;document.getElementById('bar').style.width=(n/6*100)+'%';window.scrollTo(0,0);if(n==3)renderQ();if(n==4){document.getElementById('heartCards').textContent=cards+' / 4';document.getElementById('heart').style.filter='drop-shadow(0 0 '+(15+cards*12)+'px #ff4d6a)';}}
-function clearDoor(){['jj','mm','aaaa'].forEach(id=>document.getElementById(id).value='');document.getElementById('doorMsg').textContent='Les étoiles attendent la date complète...';}
-function tryDoor(){
- let d=document.getElementById('jj').value.padStart(2,'0')+'/'+document.getElementById('mm').value.padStart(2,'0')+'/'+document.getElementById('aaaa').value;
- let m=document.getElementById('doorMsg');
- if(document.getElementById('aaaa').value.length<4){m.textContent='Oups, cette petite magie n\'a pas fonctionné comme prévu. Il manque encore un morceau de date.';return;}
- if(d==='28/11/2008'){m.textContent="Bien essayé, Mademoiselle Tima ! ❤️ J'ai vu que vous avez saisi votre propre date de naissance... Mais si j'étais à votre place, j'aurais peut-être essayé celle de mon Otachou. 😉";return;}
- if(d==='13/12/2008'){m.textContent="Oh... Vous avez trouvé la bonne étoile ! ❤️ Bienvenue dans la suite de cette petite aventure, Mademoiselle Tima Choco.";document.getElementById('door').classList.add('open');setTimeout(()=>go(3),1800);return;}
- tries++;document.getElementById('tryCount').textContent='Tentative '+tries+'... les étoiles te regardent';
- m.textContent="Désolé, Mademoiselle Tima Choco... Cette date n'est malheureusement pas reconnue dans notre univers. Mais ne baissez pas les étoiles pour autant. ✨";
- if(tries>=3)m.textContent+=" Pense à quelqu'un qui a créé tout ça pour toi...";
+let cur = 1, tries = 1, cards = 0, qi = 0, hintIdx = 0, chosenAnimal = '';
+const audio = document.getElementById('audio');
+const musicBtn = document.getElementById('musicBtn');
+let playing = false, ctx = null, osc = null;
+
+function setMusicUI(isOn) {
+  playing = isOn;
+  musicBtn.textContent = isOn ? '🎵 Musique : ON' : '🎵 Musique : OFF';
 }
-function renderQ(){let q=Q[qi];document.getElementById('qTitle').textContent='Énigme '+(qi+1)+' / 4';document.getElementById('qText').textContent=q.q;hintIdx=0;document.getElementById('hints').innerHTML='';document.getElementById('ans').value='';document.getElementById('quizMsg').textContent='';}
-function showHint(){let q=Q[qi];if(hintIdx<3){let d=document.createElement('p');d.textContent='💡 Indice '+(hintIdx+1)+' : '+q.h[hintIdx];document.getElementById('hints').appendChild(d);hintIdx++;}else{document.getElementById('quizMsg').textContent='Tu as déjà tous les indices, ton étoile est proche !';}}
-function checkAns(){let v=document.getElementById('ans').value.toLowerCase().trim();let q=Q[qi];if(q.a.some(a=>v.includes(a))){cards++;document.getElementById('cardsCount').textContent=cards+' / 4';let c=document.createElement('div');c.style.cssText='background:linear-gradient(135deg,#ff4d6a,#9b6bff);padding:12px;border-radius:14px;margin-top:8px';c.innerHTML='<b>Carte '+cards+' débloquée ⭐</b><br>Tima, tu brilles encore plus que cette étoile.';document.getElementById('cards').appendChild(c);document.getElementById('quizMsg').textContent='Votre étoile vient de briller ! ✨';setTimeout(()=>{qi++;if(qi<4)renderQ();else go(4);},1200);}else{document.getElementById('quizMsg').textContent='Cette étoile garde encore son secret... Essaie un indice 💡';}}
-function skipQ(){qi++;if(qi<4)renderQ();else go(4);}
-function openLetter(n){let dates=['2027-01-01','2027-02-14','2027-03-01'];let today=new Date();let d=new Date(dates[n-1]);let el=document.getElementById('letterMsg');if(today<d){el.textContent='Cette lettre dort encore sous les étoiles... Reviens le '+dates[n-1]+', elle t\'attendra. 💌';}else{el.textContent='Lettre '+n+' : Tu es une personne précieuse. Merci d\'être dans cet univers. [À personnaliser par Chip] ❤️';}}
-// Musique : d'abord musique.mp3, sinon ambiance douce
-let audio=document.getElementById('audio'), playing=false, ctx=null, osc=null;
-document.getElementById('musicBtn').onclick=()=>{
- if(!playing){audio.play().then(()=>{playing=true;document.getElementById('musicBtn').textContent='🎵 Musique : ON';}).catch(()=>{startAmbient();});}
- else{audio.pause();if(osc){try{osc.stop()}catch(e){}}playing=false;document.getElementById('musicBtn').textContent='🎵 Musique : OFF';}
-};
-audio.addEventListener('error',()=>{if(playing)startAmbient();});
-function startAmbient(){try{ctx=new (window.AudioContext||window.webkitAudioContext)();osc=ctx.createOscillator();let g=ctx.createGain();osc.type='sine';osc.frequency.value=220;g.gain.value=0.04;osc.connect(g);g.connect(ctx.destination);osc.start();playing=true;document.getElementById('musicBtn').textContent='🎵 Musique : ON';}catch(e){}}
-// Auto-avance porte
-let jj=document.getElementById('jj'),mm=document.getElementById('mm'),aa=document.getElementById('aaaa');
-jj.addEventListener('input',()=>{if(jj.value.length==2)mm.focus()}); mm.addEventListener('input',()=>{if(mm.value.length==2)aa.focus()});
-document.addEventListener('paste',e=>{let t=(e.clipboardData.getData('text')||'').replace(/\D/g,'');if(t.length>=8){e.preventDefault();jj.value=t.slice(0,2);mm.value=t.slice(2,4);aa.value=t.slice(4,8);}});
-renderQ();
-</script>
-</body>
-</html>
+
+function startAmbient() {
+  try {
+    if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+    if (ctx.state === 'suspended') ctx.resume();
+    if (!osc) {
+      osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = 220;
+      g.gain.value = 0.035;
+      osc.connect(g);
+      g.connect(ctx.destination);
+      osc.start();
+    }
+    setMusicUI(true);
+  } catch (e) {}
+}
+
+function stopAmbient() {
+  if (osc) {
+    try { osc.stop(); osc.disconnect(); } catch (e) {}
+    osc = null;
+  }
+}
+
+async function playMusic() {
+  if (!audio) return;
+  audio.volume = 0.7;
+  try {
+    await audio.play();
+    setMusicUI(true);
+  } catch (e) {
+    startAmbient();
+  }
+}
+
+function pauseMusic() {
+  if (audio) audio.pause();
+  stopAmbient();
+  setMusicUI(false);
+}
+
+document.getElementById('enterOverlay').addEventListener('click', function () {
+  this.style.display = 'none';
+  playMusic();
+});
+
+musicBtn.addEventListener('click', () => {
+  if (!playing) {
+    playMusic();
+  } else {
+    pauseMusic();
+  }
+});
+
+if (audio) {
+  audio.addEventListener('error', () => {
+    if (playing) startAmbient();
+  });
+}
+
+const Q = [
+  { q: "Un ninja blond qui rêve de devenir Hokage, avec un renard en lui. C'est qui ?", h: ["Il porte un bandeau", "Il adore les ramens", "Il s'appelle Naruto"], a: ["naruto"] },
+  { q: "Un pirate au chapeau de paille qui cherche le plus grand trésor.", h: ["Son équipage est fou", "Il s'étire comme du caoutchouc", "Luffy"], a: ["one piece", "luffy", "onepiece"] },
+  { q: "Un garçon au sabre qui protège sa sœur devenue démon.", h: ["Il sent les odeurs", "Sa sœur s'appelle Nezuko", "Demon Slayer"], a: ["demon slayer", "kimetsu", "tanjiro"] },
+  { q: "Un lycéen qui avale un doigt maudit et devient sorcier.", h: ["Il partage son corps avec Sukuna", "Il s'appelle Yuji", "Jujutsu Kaisen"], a: ["jujutsu kaisen", "jujutsu", "yuji"] }
+];
+
+function syncCardsUI() {
+  const capped = Math.min(cards, 4);
+  document.getElementById('cardsCount').textContent = capped + ' / 4';
+  document.getElementById('heartCards').textContent = capped + ' / 4';
+  document.getElementById('heart').style.filter = 'drop-shadow(0 0 ' + (15 + capped * 12) + 'px #ff4d6a)';
+}
+
+function go(n) {
+  cur = n;
+  document.querySelectorAll('.chap').forEach(e => e.classList.remove('on'));
+  document.getElementById('c' + n).classList.add('on');
+  document.getElementById('chapNum').textContent = n;
+  document.getElementById('bar').style.width = (n / 6 * 100) + '%';
+  window.scrollTo(0, 0);
+  if (n === 3) renderQ();
+  if (n === 4) syncCardsUI();
+  if (n === 6) {
+    const fw = document.getElementById('farewellAnimal');
+    fw.textContent = chosenAnimal
+      ? ('Ton compagnon ' + chosenAnimal + ' est venu jusqu\'ici pour te dire au revoir avec moi 🐾')
+      : '';
+  }
+}
+
+function clearDoor() {
+  ['jj', 'mm', 'aaaa'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('doorMsg').textContent = 'Les étoiles attendent la date complète...';
+}
+
+function tryDoor() {
+  const d = document.getElementById('jj').value.padStart(2, '0') + '/' + document.getElementById('mm').value.padStart(2, '0') + '/' + document.getElementById('aaaa').value;
+  const m = document.getElementById('doorMsg');
+  if (document.getElementById('aaaa').value.length < 4) {
+    m.textContent = "Oups, cette petite magie n'a pas fonctionné comme prévu. Il manque encore un morceau de date.";
+    return;
+  }
+  if (d === '28/11/2008') {
+    m.textContent = "Bien essayé, Mademoiselle Tima ! ❤️ J'ai vu que vous avez saisi votre propre date de naissance... Mais si j'étais à votre place, j'aurais peut-être essayé celle de mon Otachou. 😉";
+    return;
+  }
+  if (d === '13/12/2008') {
+    m.textContent = "Oh... Vous avez trouvé la bonne étoile ! ❤️ Bienvenue dans la suite de cette petite aventure, Mademoiselle Tima Choco.";
+    document.getElementById('door').classList.add('open');
+    setTimeout(() => go(3), 1800);
+    return;
+  }
+  tries++;
+  document.getElementById('tryCount').textContent = 'Tentative ' + tries + '... les étoiles te regardent';
+  m.textContent = "Désolé, Mademoiselle Tima Choco... Cette date n'est malheureusement pas reconnue dans notre univers. Mais ne baissez pas les étoiles pour autant. ✨";
+  if (tries >= 3) m.textContent += " Pense à quelqu'un qui a créé tout ça pour toi...";
+}
+
+const CHOICES = [
+  ["Naruto", "Bleach", "Dragon Ball"],
+  ["One Piece", "Attack on Titan", "Death Note"],
+  ["Demon Slayer", "Hunter x Hunter", "Fairy Tail"],
+  ["Jujutsu Kaisen", "Chainsaw Man", "My Hero Academia"]
+];
+
+function renderQ() {
+  const q = Q[qi];
+  document.getElementById('qTitle').textContent = 'Énigme ' + (qi + 1) + ' / 4';
+  document.getElementById('qText').textContent = q.q;
+  hintIdx = 0;
+  document.getElementById('hints').innerHTML = '';
+  document.getElementById('quizMsg').textContent = '';
+  const c = document.getElementById('choices');
+  c.innerHTML = '';
+  CHOICES[qi].forEach((txt, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'choice';
+    b.textContent = ['⭐ ', '🌙 ', '✨ '][i] + txt;
+    b.onclick = () => checkChoice(txt);
+    c.appendChild(b);
+  });
+}
+
+function checkChoice(txt) {
+  const q = Q[qi];
+  const ok = q.a.some(a => txt.toLowerCase().includes(a) || a.includes(txt.toLowerCase().split(' ')[0]));
+  if (ok || CHOICES[qi][0] === txt) {
+    cards = Math.min(cards + 1, 4);
+    syncCardsUI();
+    const c = document.createElement('div');
+    c.style.cssText = 'background:linear-gradient(135deg,#ff4d6a,#9b6bff);padding:12px;
