@@ -48,6 +48,8 @@ button.ghost{background:transparent;border:1px solid rgba(255,255,255,.4);box-sh
 .choice{width:100%;text-align:left;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#fff;padding:18px;border-radius:16px;font-size:19px;margin-top:10px;cursor:pointer}
 .choice:active{background:rgba(255,77,106,.35)}
 .msg{min-height:48px;margin-top:10px;color:#ffe3ec;white-space:pre-line;line-height:1.55}
+.letter-photo{width:100%;max-height:220px;object-fit:cover;border-radius:14px;margin-top:12px;display:none;border:1px solid rgba(255,255,255,.3)}
+.letter-photo.show{display:block}
 </style>
 </head>
 <body>
@@ -174,8 +176,8 @@ button.ghost{background:transparent;border:1px solid rgba(255,255,255,.4);box-sh
         <div style="display:grid;gap:12px">
           <div style="background:linear-gradient(135deg,#ff4d6a,#9b6bff);border-radius:18px;padding:16px">
             <div style="font-size:40px;text-align:center">💌</div>
-            <b>Enveloppe 1 — Mission accomplie</b><br>
-            <span class="small">Le jour où je t'ai fait sourire</span>
+            <b>Enveloppe 1 — Le sourire que tu m'as redonné</b><br>
+            <span class="small">Le jour où tu m'as fait remonter le sourire</span>
             <button type="button" onclick="openLetter(1)" style="background:#fff;color:#ff4d6a">Ouvrir l'enveloppe 1</button>
           </div>
           <div style="background:linear-gradient(135deg,#9b6bff,#2dd4bf);border-radius:18px;padding:16px">
@@ -193,6 +195,7 @@ button.ghost{background:transparent;border:1px solid rgba(255,255,255,.4);box-sh
         </div>
 
         <div class="msg" id="letterMsg"></div>
+        <img id="letterPhoto" class="letter-photo" alt="Souvenir de l'enveloppe">
         <button type="button" onclick="go(6)">Découvrir le dernier secret ✨</button>
         <button type="button" class="ghost" onclick="go(4)">Revenir sur mes pas</button>
       </div>
@@ -225,8 +228,25 @@ button.ghost{background:transparent;border:1px solid rgba(255,255,255,.4);box-sh
 <script>
 let cur = 1, tries = 1, cards = 0, qi = 0, hintIdx = 0, chosenAnimal = '';
 const audio = document.getElementById('audio');
+const voiceAudio = document.getElementById('voiceAudio');
 const musicBtn = document.getElementById('musicBtn');
 let playing = false, ctx = null, osc = null;
+const NORMAL_VOL = 0.7;
+const DUCK_VOL = 0.15;
+
+function fadeAudioVolume(targetVol, durationMs = 400) {
+  if (!audio) return;
+  const startVol = audio.volume;
+  const diff = targetVol - startVol;
+  const startTime = performance.now();
+
+  function step(now) {
+    const progress = Math.min((now - startTime) / durationMs, 1);
+    audio.volume = Math.max(0, Math.min(1, startVol + diff * progress));
+    if (progress < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
 
 function setMusicUI(isOn) {
   playing = isOn;
@@ -260,7 +280,7 @@ function stopAmbient() {
 
 async function playMusic() {
   if (!audio) return;
-  audio.volume = 0.7;
+  audio.volume = (voiceAudio && !voiceAudio.paused) ? DUCK_VOL : NORMAL_VOL;
   try {
     await audio.play();
     setMusicUI(true);
@@ -291,6 +311,20 @@ musicBtn.addEventListener('click', () => {
 if (audio) {
   audio.addEventListener('error', () => {
     if (playing) startAmbient();
+  });
+}
+
+if (voiceAudio) {
+  voiceAudio.addEventListener('play', () => {
+    fadeAudioVolume(DUCK_VOL, 350);
+  });
+  voiceAudio.addEventListener('pause', () => {
+    fadeAudioVolume(NORMAL_VOL, 450);
+  });
+  voiceAudio.addEventListener('ended', () => {
+    fadeAudioVolume(NORMAL_VOL, 450);
+    const m = document.getElementById('voiceMsg');
+    if (m) m.textContent = "Message vocal terminé ❤️";
   });
 }
 
@@ -342,125 +376,4 @@ function tryDoor() {
     return;
   }
   if (d === '13/12/2008') {
-    m.textContent = "Oh... Vous avez trouvé la bonne étoile ! ❤️ Bienvenue dans la suite de cette petite aventure, Mademoiselle Tima Choco.";
-    document.getElementById('door').classList.add('open');
-    setTimeout(() => go(3), 1800);
-    return;
-  }
-  tries++;
-  document.getElementById('tryCount').textContent = 'Tentative ' + tries + '... les étoiles te regardent';
-  m.textContent = "Désolé, Mademoiselle Tima Choco... Cette date n'est malheureusement pas reconnue dans notre univers. Mais ne baissez pas les étoiles pour autant. ✨";
-  if (tries >= 3) m.textContent += " Pense à quelqu'un qui a créé tout ça pour toi...";
-}
-
-const CHOICES = [
-  ["Naruto", "Bleach", "Dragon Ball"],
-  ["One Piece", "Attack on Titan", "Death Note"],
-  ["Demon Slayer", "Hunter x Hunter", "Fairy Tail"],
-  ["Jujutsu Kaisen", "Chainsaw Man", "My Hero Academia"]
-];
-
-function renderQ() {
-  const q = Q[qi];
-  document.getElementById('qTitle').textContent = 'Énigme ' + (qi + 1) + ' / 4';
-  document.getElementById('qText').textContent = q.q;
-  hintIdx = 0;
-  document.getElementById('hints').innerHTML = '';
-  document.getElementById('quizMsg').textContent = '';
-  const c = document.getElementById('choices');
-  c.innerHTML = '';
-  CHOICES[qi].forEach((txt, i) => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'choice';
-    b.textContent = ['⭐ ', '🌙 ', '✨ '][i] + txt;
-    b.onclick = () => checkChoice(txt);
-    c.appendChild(b);
-  });
-}
-
-function checkChoice(txt) {
-  const q = Q[qi];
-  const ok = q.a.some(a => txt.toLowerCase().includes(a) || a.includes(txt.toLowerCase().split(' ')[0]));
-  if (ok || CHOICES[qi][0] === txt) {
-    cards = Math.min(cards + 1, 4);
-    syncCardsUI();
-    const c = document.createElement('div');
-    c.style.cssText = 'background:linear-gradient(135deg,#ff4d6a,#9b6bff);padding:12px;border-radius:14px;margin-top:8px';
-    c.innerHTML = '<b>Carte ' + cards + ' débloquée ⭐</b><br>Tima, tu brilles encore plus que cette étoile.';
-    document.getElementById('cards').appendChild(c);
-    document.getElementById('quizMsg').textContent = 'Votre étoile vient de briller ! ✨';
-    setTimeout(() => {
-      qi++;
-      if (qi < 4) renderQ();
-      else go(4);
-    }, 1200);
-  } else {
-    document.getElementById('quizMsg').textContent = 'Cette étoile garde encore son secret... Essaie un indice 💡';
-  }
-}
-
-function showHint() {
-  const q = Q[qi];
-  if (hintIdx < 3) {
-    const d = document.createElement('p');
-    d.textContent = '💡 Indice ' + (hintIdx + 1) + ' : ' + q.h[hintIdx];
-    document.getElementById('hints').appendChild(d);
-    hintIdx++;
-  } else {
-    document.getElementById('quizMsg').textContent = 'Tu as déjà tous les indices, ton étoile est proche !';
-  }
-}
-
-function skipQ() {
-  qi++;
-  if (qi < 4) renderQ();
-  else go(4);
-}
-
-function playVoice() {
-  const a = document.getElementById('voiceAudio');
-  const m = document.getElementById('voiceMsg');
-  a.play().then(() => {
-    m.textContent = "Ça joue... écoute bien jusqu'à la fin ❤️";
-  }).catch(() => {
-    m.textContent = "Mon message vocal arrive... En attendant, lis le texte juste en dessous, il vient du cœur. 💌";
-  });
-}
-
-function chooseAnimal(name, desc) {
-  chosenAnimal = name;
-  const el = document.getElementById('animalMsg');
-  el.innerHTML = '<b>' + name + ' ! Excellent choix ✨</b><br><br>Tu as choisi le ' + name + '. Il est ' + desc + '<br><br>🐾 <b>Compagnon adopté !</b> Il t\'accompagnera jusqu\'au bouquet final.';
-  document.getElementById('animalFollow').textContent = 'Ton compagnon : ' + name + ' — il t\'accompagne maintenant 🐾';
-}
-
-function openLetter(n) {
-  const el = document.getElementById('letterMsg');
-  const texts = [
-    "Enveloppe 1 — Mission accomplie 💌\n\nTu m'as dit que ça t'avait remonté le sourire. Moi, je n'avais qu'une mission : te voir sourire.\n\n« Merci, si tu souris alors mission accomplie. »\n« Vraiment, c'est une chance d'être avec toi ! »\n\nEt c'est toujours vrai.",
-    "Enveloppe 2 — Calme-toi, mon Otachou 💌\n\nTu étais déçue de toi après ce devoir. Tu te disais que tu ne savais même pas comment te qualifier.\n\nMoi je te disais : « Stp ne dis pas ça. L'erreur est humaine tu sais. »\n\nEt toi tu m'as appelée « mon Otachou ».\n\nTima, tu n'as pas à être parfaite pour être précieuse. Même quand tu doutes, je suis là.",
-    "Enveloppe 3 — Que les étoiles veillent sur toi 💌\n\nLe soir de ton anniversaire, tu m'as dit : « Mon Otaku préféré » et « Je t'aime beaucoup, merci énormément ».\n\nMoi je t'ai répondu : « Que les étoiles veillent sur toi et tes rêves. »\n\nAlors ce soir encore, je te le redis : que les étoiles veillent sur toi, sur ton sommeil, sur tes rêves. Inchallah ❤️"
-  ];
-  el.textContent = texts[n - 1];
-}
-
-const jj = document.getElementById('jj');
-const mm = document.getElementById('mm');
-const aa = document.getElementById('aaaa');
-jj.addEventListener('input', () => { if (jj.value.length === 2) mm.focus(); });
-mm.addEventListener('input', () => { if (mm.value.length === 2) aa.focus(); });
-document.addEventListener('paste', e => {
-  const t = (e.clipboardData.getData('text') || '').replace(/\D/g, '');
-  if (t.length >= 8) {
-    e.preventDefault();
-    jj.value = t.slice(0, 2);
-    mm.value = t.slice(2, 4);
-    aa.value = t.slice(4, 8);
-  }
-});
-
-renderQ();
-</script>
-</body>
-</html>
+    m.textContent = "Oh... Vous avez trouvé la bonne étoile ! ❤️ Bienvenue dans la suite de cette petite av
