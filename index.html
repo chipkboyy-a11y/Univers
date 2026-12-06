@@ -378,4 +378,142 @@ function tryDoor() {
     return;
   }
   if (d === '13/12/2008') {
-    m.textContent = "Oh... Vous avez trouvé la bonne étoile ! ❤️ Bienvenue dans la suite de cette pet
+    m.textContent = "Oh... Vous avez trouvé la bonne étoile ! ❤️ Bienvenue dans la suite de cette petite aventure, Mademoiselle Tima Choco.";
+    document.getElementById('door').classList.add('open');
+    setTimeout(() => go(3), 1800);
+    return;
+  }
+  tries++;
+  document.getElementById('tryCount').textContent = 'Tentative ' + tries + '... les étoiles te regardent';
+  m.textContent = "Désolé, Mademoiselle Tima Choco... Cette date n'est malheureusement pas reconnue dans notre univers. Mais ne baissez pas les étoiles pour autant. ✨";
+  if (tries >= 3) m.textContent += " Pense à quelqu'un qui a créé tout ça pour toi...";
+}
+
+const CHOICES = [
+  ["Naruto", "Bleach", "Dragon Ball"],
+  ["One Piece", "Attack on Titan", "Death Note"],
+  ["Demon Slayer", "Hunter x Hunter", "Fairy Tail"],
+  ["Jujutsu Kaisen", "Chainsaw Man", "My Hero Academia"]
+];
+
+function renderQ() {
+  const q = Q[qi];
+  document.getElementById('qTitle').textContent = 'Énigme ' + (qi + 1) + ' / 4';
+  document.getElementById('qText').textContent = q.q;
+  hintIdx = 0;
+  document.getElementById('hints').innerHTML = '';
+  document.getElementById('quizMsg').textContent = '';
+  const c = document.getElementById('choices');
+  c.innerHTML = '';
+  CHOICES[qi].forEach((txt, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'choice';
+    b.textContent = ['⭐ ', '🌙 ', '✨ '][i] + txt;
+    b.onclick = () => checkChoice(txt);
+    c.appendChild(b);
+  });
+}
+
+function checkChoice(txt) {
+  const q = Q[qi];
+  const ok = q.a.some(a => txt.toLowerCase().includes(a) || a.includes(txt.toLowerCase().split(' ')[0]));
+  if (ok || CHOICES[qi][0] === txt) {
+    cards = Math.min(cards + 1, 4);
+    syncCardsUI();
+    const c = document.createElement('div');
+    c.style.cssText = 'background:linear-gradient(135deg,#ff4d6a,#9b6bff);padding:12px;border-radius:14px;margin-top:8px';
+    c.innerHTML = '<b>Carte ' + cards + ' débloquée ⭐</b><br>Tima, tu brilles encore plus que cette étoile.';
+    document.getElementById('cards').appendChild(c);
+    document.getElementById('quizMsg').textContent = 'Votre étoile vient de briller ! ✨';
+    setTimeout(() => {
+      qi++;
+      if (qi < 4) renderQ();
+      else go(4);
+    }, 1200);
+  } else {
+    document.getElementById('quizMsg').textContent = 'Cette étoile garde encore son secret... Essaie un indice 💡';
+  }
+}
+
+function showHint() {
+  const q = Q[qi];
+  if (hintIdx < 3) {
+    const d = document.createElement('p');
+    d.textContent = '💡 Indice ' + (hintIdx + 1) + ' : ' + q.h[hintIdx];
+    document.getElementById('hints').appendChild(d);
+    hintIdx++;
+  } else {
+    document.getElementById('quizMsg').textContent = 'Tu as déjà tous les indices, ton étoile est proche !';
+  }
+}
+
+function skipQ() {
+  qi++;
+  if (qi < 4) renderQ();
+  else go(4);
+}
+
+function playVoice() {
+  const a = document.getElementById('voiceAudio');
+  const m = document.getElementById('voiceMsg');
+  fadeAudioVolume(DUCK_VOL, 350);
+  a.play().then(() => {
+    m.textContent = "Ça joue... écoute bien jusqu'à la fin ❤️";
+  }).catch(() => {
+    fadeAudioVolume(NORMAL_VOL, 350);
+    m.textContent = "Mon message vocal arrive... En attendant, lis le texte juste en dessous, il vient du cœur. 💌";
+  });
+}
+
+function chooseAnimal(name, desc) {
+  chosenAnimal = name;
+  const el = document.getElementById('animalMsg');
+  el.innerHTML = '<b>' + name + ' ! Excellent choix ✨</b><br><br>Tu as choisi le ' + name + '. Il est ' + desc + '<br><br>🐾 <b>Compagnon adopté !</b> Il t\'accompagnera jusqu\'au bouquet final.';
+  document.getElementById('animalFollow').textContent = 'Ton compagnon : ' + name + ' — il t\'accompagne maintenant 🐾';
+}
+
+function loadMemoryPhoto(imgId, fileName) {
+  const img = document.getElementById(imgId);
+  if (!img) return;
+  const item = img.parentElement;
+  img.classList.remove("show");
+  img.onload = () => {
+    img.classList.add("show");
+    if (item) item.style.display = "block";
+  };
+  img.onerror = () => {
+    img.classList.remove("show");
+    if (item) item.style.display = "none";
+  };
+  img.src = fileName;
+}
+
+function openMemoriesEnvelope() {
+  const box = document.getElementById("memoriesBox");
+  if (!box) return;
+  box.classList.add("open");
+  loadMemoryPhoto("photo1", "1.jpg");
+  loadMemoryPhoto("photo2", "2.jpg");
+  loadMemoryPhoto("photo3", "3.jpg");
+}
+
+const jj = document.getElementById('jj');
+const mm = document.getElementById('mm');
+const aa = document.getElementById('aaaa');
+jj.addEventListener('input', () => { if (jj.value.length === 2) mm.focus(); });
+mm.addEventListener('input', () => { if (mm.value.length === 2) aa.focus(); });
+document.addEventListener('paste', e => {
+  const t = (e.clipboardData.getData('text') || '').replace(/\D/g, '');
+  if (t.length >= 8) {
+    e.preventDefault();
+    jj.value = t.slice(0, 2);
+    mm.value = t.slice(2, 4);
+    aa.value = t.slice(4, 8);
+  }
+});
+
+renderQ();
+</script>
+</body>
+</html>
