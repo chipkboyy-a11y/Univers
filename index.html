@@ -373,4 +373,94 @@ function renderQ() {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'choice';
-    b.textContent = ['⭐ ', '🌙 ', '✨ '][
+    b.textContent = ['⭐ ', '🌙 ', '✨ '][i] + txt;
+    b.onclick = () => checkChoice(txt);
+    c.appendChild(b);
+  });
+}
+
+function checkChoice(txt) {
+  const q = Q[qi];
+  const ok = q.a.some(a => txt.toLowerCase().includes(a) || a.includes(txt.toLowerCase().split(' ')[0]));
+  if (ok || CHOICES[qi][0] === txt) {
+    cards = Math.min(cards + 1, 4);
+    syncCardsUI();
+    const c = document.createElement('div');
+    c.style.cssText = 'background:linear-gradient(135deg,#ff4d6a,#9b6bff);padding:12px;border-radius:14px;margin-top:8px';
+    c.innerHTML = '<b>Carte ' + cards + ' débloquée ⭐</b><br>Tima, tu brilles encore plus que cette étoile.';
+    document.getElementById('cards').appendChild(c);
+    document.getElementById('quizMsg').textContent = 'Votre étoile vient de briller ! ✨';
+    setTimeout(() => {
+      qi++;
+      if (qi < 4) renderQ();
+      else go(4);
+    }, 1200);
+  } else {
+    document.getElementById('quizMsg').textContent = 'Cette étoile garde encore son secret... Essaie un indice 💡';
+  }
+}
+
+function showHint() {
+  const q = Q[qi];
+  if (hintIdx < 3) {
+    const d = document.createElement('p');
+    d.textContent = '💡 Indice ' + (hintIdx + 1) + ' : ' + q.h[hintIdx];
+    document.getElementById('hints').appendChild(d);
+    hintIdx++;
+  } else {
+    document.getElementById('quizMsg').textContent = 'Tu as déjà tous les indices, ton étoile est proche !';
+  }
+}
+
+function skipQ() {
+  qi++;
+  if (qi < 4) renderQ();
+  else go(4);
+}
+
+function playVoice() {
+  const a = document.getElementById('voiceAudio');
+  const m = document.getElementById('voiceMsg');
+  a.play().then(() => {
+    m.textContent = "Ça joue... écoute bien jusqu'à la fin ❤️";
+  }).catch(() => {
+    m.textContent = "Mon message vocal arrive... En attendant, lis le texte juste en dessous, il vient du cœur. 💌";
+  });
+}
+
+function chooseAnimal(name, desc) {
+  chosenAnimal = name;
+  const el = document.getElementById('animalMsg');
+  el.innerHTML = '<b>' + name + ' ! Excellent choix ✨</b><br><br>Tu as choisi le ' + name + '. Il est ' + desc + '<br><br>🐾 <b>Compagnon adopté !</b> Il t\'accompagnera jusqu\'au bouquet final.';
+  document.getElementById('animalFollow').textContent = 'Ton compagnon : ' + name + ' — il t\'accompagne maintenant 🐾';
+}
+
+function openLetter(n) {
+  const el = document.getElementById('letterMsg');
+  const texts = [
+    "Enveloppe 1 — Mission accomplie 💌\n\nTu m'as dit que ça t'avait remonté le sourire. Moi, je n'avais qu'une mission : te voir sourire.\n\n« Merci, si tu souris alors mission accomplie. »\n« Vraiment, c'est une chance d'être avec toi ! »\n\nEt c'est toujours vrai.",
+    "Enveloppe 2 — Calme-toi, mon Otachou 💌\n\nTu étais déçue de toi après ce devoir. Tu te disais que tu ne savais même pas comment te qualifier.\n\nMoi je te disais : « Stp ne dis pas ça. L'erreur est humaine tu sais. »\n\nEt toi tu m'as appelée « mon Otachou ».\n\nTima, tu n'as pas à être parfaite pour être précieuse. Même quand tu doutes, je suis là.",
+    "Enveloppe 3 — Que les étoiles veillent sur toi 💌\n\nLe soir de ton anniversaire, tu m'as dit : « Mon Otaku préféré » et « Je t'aime beaucoup, merci énormément ».\n\nMoi je t'ai répondu : « Que les étoiles veillent sur toi et tes rêves. »\n\nAlors ce soir encore, je te le redis : que les étoiles veillent sur toi, sur ton sommeil, sur tes rêves. Inchallah ❤️"
+  ];
+  el.textContent = texts[n - 1];
+}
+
+const jj = document.getElementById('jj');
+const mm = document.getElementById('mm');
+const aa = document.getElementById('aaaa');
+jj.addEventListener('input', () => { if (jj.value.length === 2) mm.focus(); });
+mm.addEventListener('input', () => { if (mm.value.length === 2) aa.focus(); });
+document.addEventListener('paste', e => {
+  const t = (e.clipboardData.getData('text') || '').replace(/\D/g, '');
+  if (t.length >= 8) {
+    e.preventDefault();
+    jj.value = t.slice(0, 2);
+    mm.value = t.slice(2, 4);
+    aa.value = t.slice(4, 8);
+  }
+});
+
+renderQ();
+</script>
+</body>
+</html>
