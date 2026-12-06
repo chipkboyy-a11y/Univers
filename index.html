@@ -212,7 +212,7 @@ button.ghost{background:transparent;border:1px solid rgba(255,255,255,.4);box-sh
           <div class="msg" id="voiceMsg" style="min-height:20px"></div>
           <audio id="voiceAudio" src="voix.mp3" preload="none"></audio>
         </div>
-        <p><b>Dernière carte secrète :</b><br><br>Merci d'être toi. Merci pour chaque sourire, chaque discussion, chaque petit moment qui rend les journées plus douces. Ce petit univers, c'est juste une façon de te dire que tu comptes beaucoup pour moi.</p>
+        <p><b>Dernière carte secrète :</b><br><br>Tima Choco, si tu es arrivée jusqu'ici, c'est que tu as suivi chaque étoile de ce petit monde. Je voulais juste te laisser une trace douce, un endroit rien qu'à toi où tu peux revenir quand tu as besoin de souffler ou de sourire.<br><br>J'aime ta façon d'être, ta sensibilité, nos échanges et ces petits moments simples qui donnent une autre couleur aux journées. Tu n'as jamais besoin d'en faire trop pour être spéciale : tu l'es déjà telle que tu es, avec tes rêves, tes passions et même tes petits doutes.<br><br>Que ce petit univers te rappelle toujours que tu comptes énormément, et que je suis là, tout près, pour t'encourager et veiller sur ta lumière. ❤️</p>
         <p><b>Merci d'avoir traversé mon petit univers. J'espère qu'il aura réussi à illuminer un peu le tien. ❤️</b></p>
         <button type="button" onclick="go(1)">Recommencer l'aventure ↺</button>
       </div>
@@ -373,17 +373,4 @@ function renderQ() {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'choice';
-    b.textContent = ['⭐ ', '🌙 ', '✨ '][i] + txt;
-    b.onclick = () => checkChoice(txt);
-    c.appendChild(b);
-  });
-}
-
-function checkChoice(txt) {
-  const q = Q[qi];
-  const ok = q.a.some(a => txt.toLowerCase().includes(a) || a.includes(txt.toLowerCase().split(' ')[0]));
-  if (ok || CHOICES[qi][0] === txt) {
-    cards = Math.min(cards + 1, 4);
-    syncCardsUI();
-    const c = document.createElement('div');
-    c.style.cssText = 'background:linear-gradient(135deg,#ff4d6a,#9b6bff);padding:12px;
+    b.textContent = ['⭐ ', '🌙 ', '✨ '][
